@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donnalê Moda Feminina | São Lourenço da Mata - PE</title>
+  <meta name="description" content="Donnalê Moda Feminina - Loja de roupas femininas em São Lourenço da Mata, Pernambuco. Moda com elegância e estilo para todas as ocasiões." />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c8952a;
+      --gold-light: #e8c870;
+      --pink: #f5e8e4;
+      --pink-mid: #edddd7;
+      --pink-dark: #e0ccc5;
+      --dark: #2a1f1a;
+      --muted: #7a6056;
+      --white: #fffaf8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--white);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,250,248,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--pink-dark);
+      padding: 0 2rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--dark);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-nav-ig {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      text-decoration: none;
+      border: 1.5px solid var(--gold);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-nav-ig:hover { background: var(--gold); color: #fff; }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--dark);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 64px; left: 0; right: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--pink-dark);
+      padding: 1.5rem 2rem;
+      flex-direction: column;
+      gap: 1.25rem;
+      z-index: 99;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    /* ── HERO ── */
+    #inicio {
+      min-height: 100vh;
+      background: var(--pink);
+      display: flex;
+      align-items: center;
+      padding-top: 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0; right: 0;
+      width: 50%;
+      height: 100%;
+      background: var(--pink-mid);
+      clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+    }
+
+    .hero-circle {
+      position: absolute;
+      bottom: -80px;
+      left: -80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: var(--pink-dark);
+      opacity: 0.4;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 7vw, 5.5rem);
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-subtitle {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 420px;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--gold);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .btn-primary:hover { opacity: 0.88; }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-outline:hover { background: var(--gold); color: #fff; }
+
+    .hero-badges {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .badge-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .badge-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .badge-card strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .badge-card span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .stars { color: #f59e0b; font-size: 1rem; letter-spacing: 2px; }
+
+    /* ── SECTION BASE ── */
+    section { padding: 5rem 2rem; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 500px;
+      line-height: 1.7;
+    }
+
+    /* ── COLEÇÃO ── */
+    #colecao { background: #fff; }
+
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .collection-card {
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      group: true;
+    }
+
+    .collection-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .collection-card:hover img { transform: scale(1.06); }
+
+    .collection-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1.5rem;
+      background: linear-gradient(to top, rgba(42,31,26,0.85), transparent);
+      color: #fff;
+      transition: opacity 0.3s;
+    }
+
+    .collection-overlay h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .collection-overlay p {
+      font-size: 0.78rem;
+      opacity: 0.8;
+      margin-top: 0.25rem;
+    }
+
+    /* ── SOBRE ── */
+    #sobre { background: var(--pink); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 1rem;
+    }
+
+    .about-img {
+      border-radius: 24px;
+      overflow: hidden;
+    }
+
+    .about-img img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-features {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .feature-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .feature-item h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .feature-item p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── AVALIAÇÕES ── */
+    #avaliacoes { background: #fff; }
+
+    .reviews-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .rating-badge {
+      text-align: center;
+      background: var(--pink);
+      border-radius: 16px;
+      padding: 1.5rem 2.5rem;
+    }
+
+    .rating-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .review-card {
+      background: var(--pink);
+      border-radius: 16px;
+      padding: 1.75rem;
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .reviewer-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #fff;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .reviewer-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--dark);
+    }
+
+    .reviewer-date {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .review-text {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── CONTATO ── */
+    #contato { background: var(--pink); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .contact-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 2rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      text-decoration: none;
+      color: inherit;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .contact-card:hover {
+      box-shadow: 0 8px 32px rgba(200,149,42,0.15);
+      transform: translateY(-3px);
+    }
+
+    .contact-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-icon svg { width: 22px; height: 22px; stroke: var(--gold); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .contact-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+
+    .contact-value {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .map-wrap {
+      margin-top: 2.5rem;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 320px;
+      border: 2px solid var(--pink-dark);
+    }
+
+    .map-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: #c8b8b0;
+      padding: 3.5rem 2rem 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-tagline {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .footer-desc { font-size: 0.85rem; line-height: 1.7; }
+
+    .footer-socials { display: flex; gap: 0.75rem; margin-top: 1.25rem; }
+
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid #4a3a32;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #c8b8b0;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .social-btn:hover { background: var(--gold); color: #fff; border-color: var(--gold); }
+
+    .social-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .footer-col h4 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .footer-col a {
+      font-size: 0.85rem;
+      color: #c8b8b0;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: var(--gold); }
+
+    .footer-info { display: flex; flex-direction: column; gap: 0.6rem; }
+
+    .footer-info-item { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.82rem; }
+
+    .footer-info-item svg { width: 15px; height: 15px; stroke: var(--gold); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; margin-top: 2px; }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 2.5rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid #3a2a22;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      color: #6a5a52;
+    }
+
+    /* ── RESPONSIVO ── */
+    @media (max-width: 1024px) {
+      .collection-grid { grid-template-columns: repeat(2, 1fr); }
+      .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+
+      .hero-inner { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+      .hero-badges { display: none; }
+
+      .about-grid { grid-template-columns: 1fr; }
+      .about-img { display: none; }
+
+      .collection-grid { grid-template-columns: repeat(2, 1fr); }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .reviews-header { flex-direction: column; align-items: flex-start; }
+
+      section { padding: 3.5rem 1.5rem; }
+    }
+
+    @media (max-width: 480px) {
+      .collection-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#inicio" class="nav-logo">Donnalê</a>
+    <ul class="nav-links">
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#colecao">Coleção</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#avaliacoes">Avaliações</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="https://www.instagram.com/donnale.moda/" target="_blank" rel="noopener noreferrer" class="btn-nav-ig">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        Instagram
+      </a>
+      <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MENU MOBILE -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#inicio" onclick="closeMenu()">Início</a>
+    <a href="#colecao" onclick="closeMenu()">Coleção</a>
+    <a href="#sobre" onclick="closeMenu()">Sobre</a>
+    <a href="#avaliacoes" onclick="closeMenu()">Avaliações</a>
+    <a href="#contato" onclick="closeMenu()">Contato</a>
+    <a href="https://www.instagram.com/donnale.moda/" target="_blank" rel="noopener noreferrer">@donnale.moda</a>
+  </div>
+
+  <main>
+
+    <!-- HERO -->
+    <section id="inicio">
+      <div class="hero-bg"></div>
+      <div class="hero-circle"></div>
+      <div class="hero-inner">
+        <div>
+          <p class="hero-tag">Moda Feminina · São Lourenço da Mata</p>
+          <h1 class="hero-title">Donnalê</h1>
+          <p class="hero-subtitle">Moda Feminina</p>
+          <p class="hero-desc">
+            Na Donnalê você encontra peças que celebram a mulher moderna —
+            com elegância, conforto e muito charme.
+          </p>
+          <div class="hero-btns">
+            <a href="https://wa.me/5581989727115" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              Fale conosco
+            </a>
+            <a href="https://www.instagram.com/donnale.moda/" target="_blank" rel="noopener noreferrer" class="btn-outline">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              Instagram
+            </a>
+          </div>
+        </div>
+        <div class="hero-badges">
+          <div class="badge-card">
+            <div class="badge-icon">⭐</div>
+            <div>
+              <strong>Avaliação 5.0</strong>
+              <div class="stars">★★★★★</div>
+              <span>6 avaliações no Google</span>
+            </div>
+          </div>
+          <div class="badge-card">
+            <div class="badge-icon">🕐</div>
+            <div>
+              <strong>Horário de funcionamento</strong>
+              <span>Seg–Sex: 9h às 18h · Sáb: 9h às 14h</span>
+            </div>
+          </div>
+          <div class="badge-card">
+            <div class="badge-icon">📍</div>
+            <div>
+              <strong>R. João Teixeira, 45 — Centro</strong>
+              <span>São Lourenço da Mata - PE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLEÇÃO -->
+    <section id="colecao">
+      <div class="container">
+        <p class="section-tag">Nossas peças</p>
+        <h2 class="section-title">Coleção</h2>
+        <p class="section-desc">Peças selecionadas com cuidado para valorizar cada mulher em qualquer ocasião.</p>
+        <div class="collection-grid">
+          <div class="collection-card">
+            <img src="https://placehold.co/400x300?text=Vestidos+elegantes+femininos+com+tecidos+leves+e+florais" alt="Vestidos elegantes femininos com tecidos leves e florais" />
+            <div class="collection-overlay">
+              <h3>Vestidos</h3>
+              <p>Do casual ao sofisticado</p>
+            </div>
+          </div>
+          <div class="collection-card">
+            <img src="https://placehold.co/400x300?text=Blusas+modernas+femininas+estampadas+e+lisas" alt="Blusas modernas femininas estampadas e lisas" />
+            <div class="collection-overlay">
+              <h3>Blusas</h3>
+              <p>Estilo para o dia a dia</p>
+            </div>
+          </div>
+          <div class="collection-card">
+            <img src="https://placehold.co/400x300?text=Calcas+femininas+modernas+jeans+e+social" alt="Calças femininas modernas jeans e social" />
+            <div class="collection-overlay">
+              <h3>Calças</h3>
+              <p>Conforto e elegância</p>
+            </div>
+          </div>
+          <div class="collection-card">
+            <img src="https://placehold.co/400x300?text=Conjuntos+femininos+coordenados+modernos" alt="Conjuntos femininos coordenados modernos" />
+            <div class="collection-overlay">
+              <h3>Conjuntos</h3>
+              <p>Look completo e harmonioso</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-img">
+            <img src="https://placehold.co/560x480?text=Interior+elegante+de+boutique+feminina+com+araras+de+roupas+e+decoracao+rosa+e+dourada" alt="Interior elegante de boutique feminina com araras de roupas e decoração rosa e dourada" />
+          </div>
+          <div>
+            <p class="section-tag">Nossa história</p>
+            <h2 class="section-title">Sobre a Donnalê</h2>
+            <p class="section-desc">
+              Nascemos do amor pela moda feminina e pelo desejo de trazer peças com estilo, qualidade e identidade
+              para as mulheres de São Lourenço da Mata e região. Cada peça é escolhida com carinho para você se sentir poderosa.
+            </p>
+            <div class="about-features">
+              <div class="feature-item">
+                <div class="feature-dot"></div>
+                <div>
+                  <h4>Atendimento personalizado</h4>
+                  <p>Cada cliente recebe atenção especial para encontrar a peça perfeita.</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-dot"></div>
+                <div>
+                  <h4>Qualidade garantida</h4>
+                  <p>Trabalhamos apenas com peças de alta qualidade e acabamento impecável.</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-dot"></div>
+                <div>
+                  <h4>Sempre na tendência</h4>
+                  <p>Coleções renovadas constantemente para você estar sempre na moda.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AVALIAÇÕES -->
+    <section id="avaliacoes">
+      <div class="container">
+        <div class="reviews-header">
+          <div>
+            <p class="section-tag">O que dizem</p>
+            <h2 class="section-title">Avaliações</h2>
+            <p class="section-desc">Veja o que nossas clientes dizem sobre a Donnalê.</p>
+          </div>
+          <div class="rating-badge">
+            <div class="rating-number">5.0</div>
+            <div class="stars" style="font-size:1.1rem;">★★★★★</div>
+            <p style="font-size:0.78rem;color:var(--muted);margin-top:0.3rem;">6 avaliações no Google</p>
+          </div>
+        </div>
+        <div class="reviews-grid">
+          <div class="review-card">
+            <div class="reviewer">
+              <div class="reviewer-avatar">A</div>
+              <div>
+                <p class="reviewer-name">Ana Paula</p>
+                <p class="reviewer-date">Há 2 semanas</p>
+              </div>
+            </div>
+            <div class="stars" style="font-size:0.85rem;margin-bottom:0.75rem;">★★★★★</div>
+            <p class="review-text">Amei cada detalhe da loja! Atendimento incrível e peças lindíssimas. Já voltei três vezes esse mês!</p>
+          </div>
+          <div class="review-card">
+            <div class="reviewer">
+              <div class="reviewer-avatar">M</div>
+              <div>
+                <p class="reviewer-name">Mariana</p>
+                <p class="reviewer-date">Há 1 mês</p>
+              </div>
+            </div>
+            <div class="stars" style="font-size:0.85rem;margin-bottom:0.75rem;">★★★★★</div>
+            <p class="review-text">A Donnalê tem peças que a gente não acha em outro lugar por aqui. Qualidade excelente e preço justo!</p>
+          </div>
+          <div class="review-card">
+            <div class="reviewer">
+              <div class="reviewer-avatar">C</div>
+              <div>
+                <p class="reviewer-name">Carla</p>
+                <p class="reviewer-date">Há 1 mês</p>
+              </div>
+            </div>
+            <div class="stars" style="font-size:0.85rem;margin-bottom:0.75rem;">★★★★★</div>
+            <p class="review-text">Fui comprar um vestido e saí com uma sacola cheia! A dona é super atenciosa e tem ótimo gosto.</p>
+          </div>
+          <div class="review-card">
+            <div class="reviewer">
+              <div class="reviewer-avatar">J</div>
+              <div>
+                <p class="reviewer-name">Juliana</p>
+                <p class="reviewer-date">Há 2 meses</p>
+              </div>
+            </div>
+            <div class="stars" style="font-size:0.85rem;margin-bottom:0.75rem;">★★★★★</div>
+            <p class="review-text">Melhor loja de São Lourenço! As roupas são lindas, modernas e com ótimo acabamento. Indico para todas!</p>
+          </div>
+          <div class="review-card">
+            <div class="reviewer">
+              <div class="reviewer-avatar">F</div>
+              <div>
+                <p class="reviewer-name">Fernanda</p>
+                <p class="reviewer-date">Há 3 meses</p>
+              </div>
+            </div>
+            <div class="stars" style="font-size:0.85rem;margin-bottom:0.75rem;">★★★★★</div>
+            <p class="review-text">Atendimento maravilhoso! Me ajudaram a montar um look completo para uma festa. Saí diva!</p>
+          </div>
+          <div class="review-card">
+            <div class="reviewer">
+              <div class="reviewer-avatar">R</div>
+              <div>
+                <p class="reviewer-name">Renata</p>
+                <p class="reviewer-date">Há 3 meses</p>
+              </div>
+            </div>
+            <div class="stars" style="font-size:0.85rem;margin-bottom:0.75rem;">★★★★★</div>
+            <p class="review-text">Loja aconchegante, com peças de qualidade e atendimento personalizado. Vale muito a visita!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato">
+      <div class="container">
+        <p class="section-tag">Fale conosco</p>
+        <h2 class="section-title">Contato & Localização</h2>
+        <p class="section-desc">Venha nos visitar ou entre em contato por WhatsApp ou Instagram.</p>
+        <div class="contact-grid">
+          <a href="https://maps.google.com/?q=R.+João+Teixeira,+45,+Centro,+São+Lourenço+da+Mata,+PE" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <p class="contact-label">Endereço</p>
+              <p class="contact-value">R. João Teixeira, 45 — Centro</p>
+              <p class="contact-sub">São Lourenço da Mata - PE, 54735-490</p>
+            </div>
+          </a>
+          <a href="https://wa.me/5581989727115" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <p class="contact-label">WhatsApp</p>
+              <p class="contact-value">(81) 98972-7115</p>
+              <p class="contact-sub">Chame no WhatsApp agora</p>
+            </div>
+          </a>
+          <div class="contact-card" style="cursor:default;">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <p class="contact-label">Horário</p>
+              <p class="contact-value">Seg – Sex: 9h às 18h</p>
+              <p class="contact-sub">Sábado: 9h às 14h</p>
+            </div>
+          </div>
+          <a href="https://www.instagram.com/donnale.moda/" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="var(--gold)" stroke="none"/></svg>
+            </div>
+            <div>
+              <p class="contact-label">Instagram</p>
+              <p class="contact-value">@donnale.moda</p>
+              <p class="contact-sub">Siga para novidades diárias</p>
+            </div>
+          </a>
+        </div>
+        <div class="map-wrap">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3950.4!2d-35.02!3d-8.0!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sR.+Jo%C3%A3o+Teixeira%2C+45+-+Centro%2C+S%C3%A3o+Louren%C3%A7o+da+Mata+-+PE%2C+54735-490!5e0!3m2!1spt-BR!2sbr!4v1"
+            allowfullscreen=""
+            loading="lazy"
+            title="Localização Donnalê Moda Feminina"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">Donnalê</div>
+        <div class="footer-tagline">Moda Feminina</div>
+        <p class="footer-desc">Moda feminina com elegância, qualidade e muito charme em São Lourenço da Mata, Pernambuco.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/donnale.moda/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://wa.me/5581989727115" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Links rápidos</h4>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#colecao">Coleção</a></li>
+          <li><a href="#sobre">Sobre nós</a></li>
+          <li><a href="#avaliacoes">Avaliações</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <div class="footer-info">
+          <div class="footer-info-item">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>R. João Teixeira, 45 — Centro, São Lourenço da Mata - PE</span>
+          </div>
+          <div class="footer-info-item">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            <a href="https://wa.me/5581989727115" style="color:#c8b8b0;text-decoration:none;">(81) 98972-7115</a>
+          </div>
+          <div class="footer-info-item">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
+            <a href="https://www.instagram.com/donnale.moda/" target="_blank" rel="noopener noreferrer" style="color:#c8b8b0;text-decoration:none;">@donnale.moda</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Donnalê Moda Feminina. Todos os direitos reservados.</span>
+      <span>São Lourenço da Mata - PE</span>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('open');
+    }
+
+    function closeMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.remove('open');
+    }
+
+    // Fecha menu ao clicar fora
+    document.addEventListener('click', function(e) {
+      const menu = document.getElementById('mobileMenu');
+      const nav = document.querySelector('nav');
+      if (!nav.contains(e.target) && !menu.contains(e.target)) {
+        menu.classList.remove('open');
+      }
+    });
+  </script>
+
+</body>
+</html>
